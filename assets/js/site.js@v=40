@@ -8,9 +8,9 @@
    confirmation email. Without JavaScript the form posts straight to the same handler,
    which then answers with a plain HTML confirmation page. */
 const HASHES = {
-  endpoint: '/api/contact.php',
-  email: 'support@hashesagencyllc.com',
-  phone: '+1 (786) 840-0291'
+  endpoint: 'https://formsubmit.co/ajax/info@deveters.com',
+  email: 'info@deveters.com',
+  phone: '+1 (786) 963-5002'
 };
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -456,7 +456,7 @@ const HXSource = (function(){
 })();
 
 /* ---------- Phone number: required on every lead form, checked against the country's real format ----------
-   The same rules run on the server (api/contact.php). The number is sent in one format, e.g. +17868400291. */
+   The same rules run on the server (api/contact.php). The number is sent in one format, e.g. +17869635002. */
 const HXPhone = (() => {
   const C = {
     US: { cc: '1', label: 'US/CA +1', ph: '(305) 214-7788' },
@@ -559,7 +559,7 @@ document.querySelectorAll('form.lead-form').forEach(form => {
     try {
       const r = await fetch(HASHES.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       const j = await r.json();
-      if (j.ok) return done();
+      if (j.ok || j.success === true || j.success === 'true') return done();
       return bad(j.error || 'Something went wrong. Please try again.');
     } catch (err) { /* network or server problem: fall through to the clear message below */ }
     bad(`Sorry, the form could not be sent. Please email ${HASHES.email} or call ${HASHES.phone || '+1 (786) 840-0291'}.`);
