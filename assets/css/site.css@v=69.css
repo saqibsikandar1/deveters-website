@@ -1408,3 +1408,4 @@ main > section.t-light .field-err{color:#17b57c}
 .gp-k{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6b7280;margin:0 0 8px}
 .gp-kw{list-style:none;margin:0 0 20px;padding:0}.gp-kw li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #eef0f4;font-size:14.5px}.gp-kw b{flex:none;font-size:12px;color:#06140e;background:var(--orange);padding:3px 10px;border-radius:99px;text-transform:none}
 @media(max-width:900px){.gp-card{grid-template-columns:1fr}.gp-img{max-height:260px}.mega:has(.work-cols){min-width:0}}
+.foot-more h3.foot-sub{margin-top:26px}
