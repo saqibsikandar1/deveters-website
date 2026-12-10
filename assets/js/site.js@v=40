@@ -848,3 +848,5 @@ document.querySelectorAll('.lad-all').forEach(function (b) {
   }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init); else init();
 })();
+
+;(function(){function pos(){document.querySelectorAll('.mega.xl').forEach(function(m){var li=m.parentElement,r=li.getBoundingClientRect(),w=Math.min(1280,innerWidth*.97);m.style.width=w+'px';m.style.left=((innerWidth-w)/2-r.left+w/2)+'px'})}pos();addEventListener('resize',pos);document.querySelectorAll('.has-mega').forEach(function(l){l.addEventListener('mouseenter',pos);l.addEventListener('click',pos)})})();
