@@ -1392,3 +1392,10 @@ main > section.t-light .field-err{color:#17b57c}
 .mm-cols .mega-col a{padding:5px 10px;font-size:13px}
 @media(max-width:1200px){.mm-wrap{grid-template-columns:1fr}.mm-main{border:0;padding:0;flex-direction:row;flex-wrap:wrap}.mm-cols{grid-template-columns:repeat(3,1fr)}}
 .mega.xl{position:absolute;top:calc(100% + 14px);left:calc(50% + 121px)}@media(max-width:1300px){.mega.xl{left:calc(50% + 121px - (1300px - 100vw)/2*0)}}
+/* industries mega + pages */
+.ind-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 12px}
+.ind-grid a{display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;font-size:13.5px;color:var(--muted);transition:.2s}
+.ind-grid a span{color:var(--orange);opacity:.6;transition:.2s}.ind-grid a:hover{background:rgba(28,216,148,.08);color:var(--ink)}.ind-grid a:hover span{opacity:1;transform:translateX(3px)}
+@media(max-width:1200px){.ind-grid{grid-template-columns:repeat(3,1fr)}}
+.ind-list{margin:14px 0;padding:0;list-style:none}.ind-list li{position:relative;padding:5px 0 5px 22px;font-size:14.5px}.ind-list li::before{content:"✓";position:absolute;left:0;color:#15a370;font-weight:700}
+.ind-why{display:flex;flex-direction:column}.ind-why .card-link{margin-top:auto}
