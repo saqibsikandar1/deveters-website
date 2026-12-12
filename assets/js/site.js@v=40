@@ -1,5 +1,5 @@
 /* =========================================================
-   HASHES AGENCY — site interactions + 3D scene
+   DEVETERS — site interactions + 3D scene
    ========================================================= */
 
 /* ---------- CONFIG ----------
@@ -7,7 +7,7 @@
    to you, saved to your private inbox at /api/leads.php, and the customer gets a
    confirmation email. Without JavaScript the form posts straight to the same handler,
    which then answers with a plain HTML confirmation page. */
-const HASHES = {
+const DEVETERS = {
   endpoint: 'https://formsubmit.co/ajax/info@deveters.com',
   email: 'info@deveters.com',
   phone: '+1 (786) 963-5002'
@@ -51,7 +51,7 @@ document.querySelectorAll('.split').forEach(h => {
 });
 
 /* ============================================================
-   3D SCENE — extruded Hashes mark, orbit rings, network, grid
+   3D SCENE — extruded Deveters mark, orbit rings, network, grid
    ============================================================ */
 const scrollState = { p: 0, v: 0, last: 0 };
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -89,7 +89,7 @@ function scene3D(){
   const world = new THREE.Group(); scene.add(world);
   const core = new THREE.Group(); world.add(core);
 
-  /* --- The Hashes mark: one "/" leg + three "\" stripes, extruded --- */
+  /* --- The Deveters mark, extruded --- */
   const mark = new THREE.Group(); core.add(mark);
   const s = .75, w = .42, gap = .08, off = -.2;
   const para = (bl, br, tr, tl) => { const sh = new THREE.Shape(); sh.moveTo(...bl); sh.lineTo(...br); sh.lineTo(...tr); sh.lineTo(...tl); sh.lineTo(...bl); return sh; };
@@ -355,7 +355,7 @@ document.querySelectorAll('.filters').forEach(f => {
   }));
 });
 
-/* ---------- Meta Pixel 1181814473894996 (Hashes Agency Website) ----------
+/* ---------- Meta Pixel 1181814473894996 (Deveters website) ----------
    Events: PageView (every page) · ViewContent (service/landing pages) · Lead (form saved by the server)
            Schedule (Calendly booking confirmed) · Contact (phone / WhatsApp / email click) · BookingStart (custom).
    Every event carries an eventID so a later Conversions API (server) feed can be de-duplicated by Meta.
@@ -557,12 +557,12 @@ document.querySelectorAll('form.lead-form').forEach(form => {
     };
     // the site's own PHP handler (no third-party fallback: lead details never leave this server)
     try {
-      const r = await fetch(HASHES.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      const r = await fetch(DEVETERS.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       const j = await r.json();
       if (j.ok || j.success === true || j.success === 'true') return done();
       return bad(j.error || 'Something went wrong. Please try again.');
     } catch (err) { /* network or server problem: fall through to the clear message below */ }
-    bad(`Sorry, the form could not be sent. Please email ${HASHES.email} or call ${HASHES.phone || '+1 (786) 840-0291'}.`);
+    bad(`Sorry, the form could not be sent. Please email ${DEVETERS.email} or call ${DEVETERS.phone || '+1 (786) 963-5002'}.`);
   });
 });
 
@@ -668,7 +668,7 @@ document.querySelectorAll('.package-tabs').forEach(box => {
 })();
 
 /* Social media budget calculator (#smm-calc). Figures: Buffer Essentials $5/channel/month billed yearly;
-   WebFX spend bands by company size; Hashes' published Nova Social tiers. */
+   WebFX spend bands by company size; Deveters Nova Social tiers. */
 (function () {
   var root = document.getElementById('smm-calc'); if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
