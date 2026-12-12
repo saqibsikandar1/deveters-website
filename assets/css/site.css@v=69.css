@@ -1440,3 +1440,5 @@ main > section:not(.t-light) .reviews-wrap .review .rv-src{color:#5ff0b8}
 main > section .reviews-wrap .review .rec-badge{align-self:flex-start}
 @media (prefers-reduced-motion:reduce){main > section .reviews-wrap .review{transition:none}main > section .reviews-wrap .review:hover{transform:none}}
 @media (max-width:640px){main > section .reviews-wrap .review-score b{font-size:64px}}
+.review .rv-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0f8a5f;background:rgba(28,216,148,.12);border:1px solid rgba(28,216,148,.3);padding:4px 10px;border-radius:999px;margin-top:-4px}
+main > section:not(.t-light) .review .rv-tag{color:#5ff0b8}
