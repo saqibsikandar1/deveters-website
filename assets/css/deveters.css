@@ -858,7 +858,7 @@ main > section.t-ember .hl2{color:#c8f6e3}
 .review .review-note{font-size:.8rem;opacity:.7;margin:8px 0 0}
 .review .rev-title{font-weight:400;opacity:.75}
 .review-score .btn-row .btn{padding:7px 14px;font-size:.82rem;min-height:0}
-/* GTM-KHVPNDTZ still injects a legacy WordPress cursor effect (Custom HTML tag). The site has its own
+/* Google Tag Manager still injects a legacy WordPress cursor effect (Custom HTML tag). The site has its own
    cursor, so hide the duplicate until that tag is paused in GTM. */
 #ha-cursor-glow,#ha-cursor-ring{display:none!important}
 /* Failsafe: if site.js never runs (blocked, failed download, early error) body never gets .ready.

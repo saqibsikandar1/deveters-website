@@ -549,7 +549,7 @@ document.querySelectorAll('form.lead-form').forEach(form => {
     const done = () => {
       msg.style.color = ''; msg.textContent = `Thanks, ${data['your-name'].split(' ')[0]}! We received your request and will reply within one business day.`;
       form.reset(); if (ts) ts.value = Date.now(); button.disabled = false;
-      // GTM-KHVPNDTZ listens for this event name: it fires the GA4 "generate_lead" tag and the
+      // Google Tag Manager listens for this event name: it fires the GA4 "generate_lead" tag and the
       // Google Ads lead conversion. Pushed once, only after the handler confirms the lead was saved.
       window.dataLayer = window.dataLayer || [];
       dataLayer.push({ event: 'ha_cf7_lead_confirmed', form_page: location.pathname });
@@ -586,7 +586,7 @@ document.querySelectorAll('.package-tabs').forEach(box => {
 })();
 
 /* ---------------------------------------------------------------- conversion events
-   Pushes to dataLayer only. Create the matching tags in GTM (GTM-KHVPNDTZ) and mark
+   Pushes to dataLayer only. Create the matching tags in GTM (Google Tag Manager) and mark
    the key events in GA4 — this file cannot do that part.
    Events: click_to_call · click_whatsapp · click_email · booking_start · ha_calendly_booking_confirmed
    (ha_cf7_lead_confirmed is pushed by the form handler above; GTM sends it to GA4 as generate_lead.)                                  */
@@ -623,7 +623,7 @@ document.querySelectorAll('.package-tabs').forEach(box => {
     try { host = new URL(e.origin).hostname; } catch (err) { return; }
     if (!/(^|\.)calendly\.com$/.test(host)) return;
     var t = e.data && e.data.event;
-    // GTM-KHVPNDTZ maps this to GA4 "book_appointment" + the Google Ads booking conversion (one event per booking)
+    // Google Tag Manager maps this to GA4 "book_appointment" + the Google Ads booking conversion (one event per booking)
     if (t === 'calendly.event_scheduled')            push('ha_calendly_booking_confirmed', { source: 'calendly' });
     else if (t === 'calendly.date_and_time_selected') push('booking_start',   { source: 'calendly_widget' });
   });
