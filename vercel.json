@@ -1,4 +1,111 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/crm-management-ai-automation/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-chatbot-services/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/gohighlevel-setup-services/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/ghl-crm-audit-repair/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/lead-follow-up-automation/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/missed-call-text-back-gohighlevel/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/meta-to-ghl-integration/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/crm-development-services/",
+      "destination": "/custom-software-services/",
+      "permanent": true
+    },
+    {
+      "source": "/ghl-pipeline-lead-nurturing/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/home-service-lead-follow-up-crm-automation/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/roofing-lead-follow-up-crm-automation/",
+      "destination": "/roofing-marketing/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-marketing-services-for-roofing-companies/",
+      "destination": "/roofing-marketing/",
+      "permanent": true
+    },
+    {
+      "source": "/sms-marketing-services/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/email-marketing-services/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/api-and-integrations-services/",
+      "destination": "/custom-software-services/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/frisco-tx/crm-automation/",
+      "destination": "/locations/frisco-tx/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/frisco-tx/ai-chatbot/",
+      "destination": "/locations/frisco-tx/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/frisco-tx/lead-follow-up-automation/",
+      "destination": "/locations/frisco-tx/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/miami-fl/crm-automation/",
+      "destination": "/locations/miami-fl/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/miami-fl/ai-chatbot/",
+      "destination": "/locations/miami-fl/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/miami-fl/lead-follow-up-automation/",
+      "destination": "/locations/miami-fl/",
+      "permanent": true
+    }
+  ]
 }
