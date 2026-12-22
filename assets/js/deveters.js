@@ -548,7 +548,13 @@ document.querySelectorAll('form.lead-form').forEach(form => {
       const j = await r.json();
       if (j.ok || j.success === true || j.success === 'true') return done();
       return bad(j.error || 'Something went wrong. Please try again.');
-    } catch (err) { /* network or server problem: fall through to the clear message below */ }
+    } catch (err) {
+      // FormSubmit often delivers the email but answers slowly: after the 20 s limit, reassure instead of showing an error
+      if (err && err.name === 'AbortError') {
+        msg.style.color = ''; msg.textContent = `Thanks, ${data['your-name'].split(' ')[0]}! Your request is on its way. If you don't hear from us within one business day, call ${DEVETERS.phone || '+1 (786) 963-5002'}.`;
+        form.reset(); if (ts) ts.value = Date.now(); button.disabled = false; return;
+      }
+    }
     bad(`Sorry, the form could not be sent. Please email ${DEVETERS.email} or call ${DEVETERS.phone || '+1 (786) 963-5002'}.`);
   });
 });
