@@ -17,23 +17,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(hover: none)').matches;
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
-/* ---------- Loader (only first visit per session) ---------- */
-(function loader(){
-  const el = document.getElementById('loader');
-  const finish = () => { el && el.classList.add('done'); document.body.classList.add('ready'); };
-  let seen = false; try { seen = sessionStorage.getItem('hx-seen'); sessionStorage.setItem('hx-seen', 1); } catch(e){}
-  if (!el || seen) { if (el) el.style.display = 'none'; requestAnimationFrame(finish); return; }
-  const bar = document.getElementById('ldBar'), pct = document.getElementById('ldPct');
-  let p = 0, loaded = document.readyState === 'complete';
-  addEventListener('load', () => loaded = true);
-  setTimeout(() => loaded = true, 3500);
-  (function tick(){
-    p += loaded ? (100 - p) * .2 + 1 : Math.random() * 7 * (1 - p / 100);
-    p = Math.min(p, loaded ? 100 : 90);
-    bar.style.width = p + '%'; pct.textContent = Math.round(p) + '%';
-    if (p >= 100) setTimeout(finish, 200); else setTimeout(tick, 45);
-  })();
-})();
+/* ---------- Page ready (no loading screen: content shows at once) ---------- */
+requestAnimationFrame(() => document.body.classList.add('ready'));
 
 /* ---------- Split headline into animated characters ---------- */
 document.querySelectorAll('.split').forEach(h => {
