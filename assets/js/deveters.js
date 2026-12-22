@@ -540,9 +540,11 @@ document.querySelectorAll('form.lead-form').forEach(form => {
       dataLayer.push({ event: 'ha_cf7_lead_confirmed', form_page: location.pathname });
       window.HXMeta && HXMeta.lead({ email: data['your-email'], phone: data['your-phone'] || data['phone'] || '', name: data['your-name'], service: data['service'] || data['your-service'] || '' });
     };
-    // the site's own PHP handler (no third-party fallback: lead details never leave this server)
+    // form backend (FormSubmit); give up after 20 s so the visitor is never stuck on "Sending…"
     try {
-      const r = await fetch(DEVETERS.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+      const r = await fetch(DEVETERS.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctl.signal });
+      clearTimeout(timer);
       const j = await r.json();
       if (j.ok || j.success === true || j.success === 'true') return done();
       return bad(j.error || 'Something went wrong. Please try again.');
